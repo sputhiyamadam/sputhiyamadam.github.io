@@ -523,6 +523,94 @@ header.hero {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ---------- Research Story Card Styling ---------- */
+.story-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  transition: box-shadow .2s;
+}
+.story-card:hover { box-shadow: var(--shadow-hover); }
+
+.story-kicker {
+  font-size: .74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+.story-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+
+.story-head h3 {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+  margin: 0;
+}
+[data-theme="dark"] .story-head h3 { color: #F0F6FC; }
+
+.story-lead {
+  font-size: .96rem;
+  color: var(--text);
+  line-height: 1.72;
+  margin-bottom: 14px;
+}
+
+.story-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.story-metric {
+  background: var(--teal-lt);
+  border: 1px solid #CFE5E5;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: .82rem;
+  color: var(--navy);
+}
+[data-theme="dark"] .story-metric {
+  background: rgba(52, 163, 163, .14);
+  border-color: rgba(52, 163, 163, .3);
+  color: #E6EDF3;
+}
+.story-metric strong {
+  color: var(--teal-dk);
+  font-weight: 800;
+}
+
+.story-body p {
+  font-size: .92rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 11px;
+}
+.story-body p:last-child { margin-bottom: 0; }
+
+.story-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: .86rem;
+  color: var(--muted);
+}
+
 /* ---------- Scroll Reveal ---------- */
 .reveal {
   opacity: 0;
