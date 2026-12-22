@@ -26,113 +26,65 @@
       <li><a href="#workshops">Awards &amp; Training</a></li>
       <li><a href="gallery.html">Research &amp; Gallery</a></li>
     </ul>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <i class="fa-solid fa-moon"></i>
+    </button>
   </div>
 </nav>
-
-<!-- ===================== HERO ===================== -->
-<header class="hero">
-  <div class="avatar-circle" aria-hidden="true">
-    <i class="fa-solid fa-user"></i>
-  </div>
-  <h1>Sreedevi Puthiyamadam Vasu</h1>
-  <h2>Ph.D. Candidate in Meteorology &nbsp;|&nbsp; Florida Institute of Technology</h2>
-
-  <div class="contact-pills">
-    <a class="pill-cv" href="Sreedevi_PV_CV.pdf" target="_blank" rel="noopener">
-      <span class="pill-icon"><i class="fa-solid fa-file-pdf"></i></span>Download CV
-    </a>
-    <a href="mailto:spv2023@my.fit.edu">
-      <span class="pill-icon"><i class="fa-solid fa-envelope"></i></span>spv2023@my.fit.edu
-    </a>
-    <a href="https://orcid.org/0000-0002-9142-3476" target="_blank" rel="noopener">
-      <span class="pill-icon"><i class="fa-solid fa-id-badge"></i></span>ORCID
-    </a>
-    <a href="https://scholar.google.com/scholar?q=author:%22Sreedevi+Puthiyamadam+Vasu%22" target="_blank" rel="noopener">
-      <span class="pill-icon"><i class="fa-solid fa-graduation-cap"></i></span>Google Scholar
-    </a>
-    <a href="https://github.com/sputhiyamadam" target="_blank" rel="noopener">
-      <span class="pill-icon"><i class="fa-brands fa-github"></i></span>GitHub
-    </a>
-    <a href="https://www.linkedin.com/in/sreedeviputhiyamadam" target="_blank" rel="noopener">
-      <span class="pill-icon"><i class="fa-brands fa-linkedin"></i></span>LinkedIn
-    </a>
-    <a href="https://www.researchgate.net/profile/Sreedevi-P-V" target="_blank" rel="noopener">
-      <span class="pill-icon"><i class="fa-brands fa-researchgate"></i></span>ResearchGate
-    </a>
-  </div>
-</header>
 
 <!-- ===================== BODY LAYOUT ===================== -->
 <div class="layout">
 
-  <!-- ===== SIDEBAR ===== -->
-  <aside class="sidebar" id="about">
+  <!-- ===== SIDEBAR (Profile + Skills) ===== -->
+  <aside class="sidebar">
 
-    <!-- About -->
-    <div class="card">
-      <div class="card-header">Research Profile</div>
-      <div class="card-body">
-        <p>
-          Ph.D. candidate in Meteorology investigating how interactions among the land surface,
-          atmosphere, and ocean shape tropical precipitation and subseasonal-to-seasonal (S2S)
-          variability, with a focus on the Madden–Julian Oscillation (MJO) over the Maritime Continent.
-          I combine satellite observations, reanalysis, statistical and spectral diagnostics, and
-          numerical modeling (WRF, MOM). My background spans physics, physical oceanography, and
-          atmospheric science, including three years of research experience at the Indian Institute of
-          Science (IISc).
-        </p>
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="profile-banner" aria-hidden="true"></div>
+      <div class="profile-avatar">
+        <img src="images/profile.jpg" alt="Sreedevi Puthiyamadam Vasu" />
       </div>
-    </div>
+      <div class="profile-body">
+        <div class="profile-name">Sreedevi Puthiyamadam Vasu</div>
+        <div class="profile-role">Ph.D. Candidate in Meteorology</div>
+        <div class="profile-affil">Florida Institute of Technology · Melbourne, FL</div>
 
-    <!-- Specializations -->
-    <div class="card">
-      <div class="card-header">Areas of Specialization</div>
-      <div class="card-body">
-        <div class="tag-cloud">
-          <span class="tag">MJO Dynamics</span>
-          <span class="tag">S2S Predictability</span>
-          <span class="tag">Land–Atmosphere Interactions</span>
-          <span class="tag">Soil Moisture &amp; ET</span>
-          <span class="tag">Air–Sea Interactions</span>
-          <span class="tag">WRF / WRF-SCM</span>
-          <span class="tag">Computational GFD</span>
-          <span class="tag">Physical Oceanography</span>
-          <span class="tag">Open Science / FAIR</span>
-          <span class="tag">HPC</span>
-        </div>
-      </div>
-    </div>
+        <a class="profile-cv-btn" href="Sreedevi_PV_CV.pdf" target="_blank" rel="noopener">
+          <i class="fa-solid fa-file-pdf"></i> Download CV
+        </a>
 
-    <!-- Technical Expertise -->
-    <div class="card">
-      <div class="card-header">Technical Expertise</div>
-      <div class="card-body">
-        <div class="skill-group">
-          <h4>Programming &amp; Analysis</h4>
-          <ul>
-            <li>Python (xarray, NumPy, Pandas, Matplotlib)</li>
-            <li>Fortran, MATLAB / Octave, NCL</li>
-            <li>Ferret, GMT, Bash / Shell Scripting</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h4>Modeling &amp; Computing</h4>
-          <ul>
-            <li>WRF, WRF-SCM &amp; Idealized WRF</li>
-            <li>MPAS-Atmosphere</li>
-            <li>MOM5 / MOM4p1 Ocean Models</li>
-            <li>HPC, Linux/Unix, NetCDF, CDO, NCO, Git</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h4>Data &amp; Diagnostics</h4>
-          <ul>
-            <li>ERA5, ERA5-Land, IMERG, CMORPH, SMAP, GLEAM, ETOPO1</li>
-            <li>Moored Buoy, ARM Sounding &amp; HFR Datasets</li>
-            <li>Spectral, Wavelet, EOF, MGWR &amp; MJO Phase Diagnostics</li>
-            <li>LaTeX &amp; Reproducible Workflows</li>
-          </ul>
-        </div>
+        <ul class="profile-links">
+          <li>
+            <a href="mailto:spv2023@my.fit.edu">
+              <i class="fa-solid fa-envelope"></i> spv2023@my.fit.edu
+            </a>
+          </li>
+          <li>
+            <a href="https://orcid.org/0000-0002-9142-3476" target="_blank" rel="noopener">
+              <i class="fa-solid fa-id-badge"></i> ORCID
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/scholar?q=author:%22Sreedevi+Puthiyamadam+Vasu%22" target="_blank" rel="noopener">
+              <i class="fa-solid fa-graduation-cap"></i> Google Scholar
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/sputhiyamadam" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/sreedeviputhiyamadam" target="_blank" rel="noopener">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://www.researchgate.net/profile/Sreedevi-P-V" target="_blank" rel="noopener">
+              <i class="fa-brands fa-researchgate"></i> ResearchGate
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
 
@@ -141,18 +93,108 @@
   <!-- ===== MAIN CONTENT ===== -->
   <main class="main-content">
 
-    <!-- RESEARCH & GALLERY BANNER -->
-    <div class="research-cta">
-      <p>
-        <strong>Explore My Research Highlights &amp; Figures:</strong> Dive into my ongoing Ph.D. chapters
-        on soil moisture, terrestrial evaporation, topography (MGWR), solar insolation, WRF-SCM
-        simulations, and Andaman Sea thermocline dynamics.
-      </p>
-      <a class="cta-btn" href="gallery.html">
-        <i class="fa-solid fa-images"></i> View Research &amp; Gallery
+    <!-- MAIN SECTION TABS -->
+    <div class="main-tabs" role="tablist" aria-label="Portfolio sections">
+      <button class="main-tab-btn active" role="tab" aria-selected="true" data-tab="about">
+        <i class="fa-solid fa-user-astronaut"></i> Profile
+      </button>
+      <button class="main-tab-btn" role="tab" aria-selected="false" data-tab="background">
+        <i class="fa-solid fa-graduation-cap"></i> Background
+      </button>
+      <button class="main-tab-btn" role="tab" aria-selected="false" data-tab="publications">
+        <i class="fa-solid fa-book-open"></i> Publications
+      </button>
+      <button class="main-tab-btn" role="tab" aria-selected="false" data-tab="conferences">
+        <i class="fa-solid fa-microphone-lines"></i> Conferences
+      </button>
+      <button class="main-tab-btn" role="tab" aria-selected="false" data-tab="workshops">
+        <i class="fa-solid fa-award"></i> Awards
+      </button>
+      <a class="main-tab-btn main-tab-link" href="gallery.html">
+        <i class="fa-solid fa-images"></i> Gallery
       </a>
     </div>
 
+    <!-- TAB 1: RESEARCH PROFILE -->
+    <div class="tab-panel active" data-panel="about">
+    <div class="research-hero-card" id="about">
+      <h1>Research Profile</h1>
+      <p>
+        I am a Ph.D. candidate in Meteorology at the <strong>Florida Institute of Technology</strong>
+        (expected Spring 2027), investigating how interactions among the <strong>land surface, atmosphere,
+        and ocean</strong> shape tropical precipitation and subseasonal-to-seasonal (S2S) variability—with
+        a particular focus on the <strong>Madden–Julian Oscillation (MJO)</strong> over the Maritime Continent.
+      </p>
+      <p>
+        My research combines satellite observations (SMAP, IMERG, GLEAM), reanalysis (ERA5-Land),
+        statistical and spatial diagnostics (spectral, wavelet, EOF, MGWR), and numerical modeling
+        (WRF / WRF-SCM, MPAS-Atmosphere, MOM). Prior to my Ph.D., I trained in physics and physical
+        oceanography and spent three years at the <strong>Indian Institute of Science (IISc)</strong>
+        studying intraseasonal Andaman Sea thermocline dynamics. I am also actively involved in open
+        and reproducible geoscience workflows (Project Pythia, FAIR WRF) and serve as Co-lead of the
+        Diurnal Group in the NSF NCAR ESPAT S2S initiative.
+      </p>
+      <div class="research-hero-actions">
+        <a class="cta-btn" href="gallery.html">
+          <i class="fa-solid fa-images"></i> Explore Research Highlights &amp; Gallery
+        </a>
+        <button class="cta-btn-outline" type="button" data-jump-tab="publications">
+          <i class="fa-solid fa-book-open"></i> View Publications
+        </button>
+      </div>
+    </div>
+
+    <!-- Specializations & Technical Expertise (Right on the First Page!) -->
+    <div class="skills-grid-2col">
+      <div class="card">
+        <div class="card-header">Areas of Specialization</div>
+        <div class="card-body">
+          <div class="tag-cloud">
+            <span class="tag">MJO Dynamics</span>
+            <span class="tag">S2S Predictability</span>
+            <span class="tag">Land–Atmosphere Interactions</span>
+            <span class="tag">Soil Moisture &amp; ET</span>
+            <span class="tag">Air–Sea Interactions</span>
+            <span class="tag">WRF / WRF-SCM</span>
+            <span class="tag">Computational GFD</span>
+            <span class="tag">Physical Oceanography</span>
+            <span class="tag">Open Science / FAIR</span>
+            <span class="tag">HPC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Technical Expertise</div>
+        <div class="card-body">
+          <div class="skill-group">
+            <h4>Programming &amp; Analysis</h4>
+            <ul>
+              <li>Python (xarray, NumPy, Pandas, Matplotlib)</li>
+              <li>Fortran, MATLAB / Octave, NCL, Ferret, GMT, Bash</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4>Modeling &amp; Computing</h4>
+            <ul>
+              <li>WRF, WRF-SCM, Idealized WRF, MPAS-Atmosphere</li>
+              <li>MOM5 / MOM4p1, HPC, NetCDF, CDO, NCO, Git</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4>Data &amp; Diagnostics</h4>
+            <ul>
+              <li>ERA5, ERA5-Land, IMERG, CMORPH, SMAP, GLEAM, ETOPO1</li>
+              <li>Spectral, Wavelet, EOF, MGWR &amp; MJO Phase Diagnostics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- TAB 2: EDUCATION & EXPERIENCE -->
+    <div class="tab-panel" data-panel="background">
     <!-- EDUCATION -->
     <section id="education">
       <div class="section-header">
@@ -269,7 +311,10 @@
         </ul>
       </div>
     </section>
+    </div>
 
+    <!-- TAB 3: PUBLICATIONS -->
+    <div class="tab-panel" data-panel="publications">
     <!-- PUBLICATIONS -->
     <section id="publications">
       <div class="section-header">
@@ -278,6 +323,14 @@
       </div>
       <div class="section-body">
 
+        <div class="filter-bar" role="group" aria-label="Filter publications by category">
+          <button class="filter-btn active" data-pub-filter="all">All (12)</button>
+          <button class="filter-btn" data-pub-filter="peer">Peer-Reviewed (5)</button>
+          <button class="filter-btn" data-pub-filter="software">Software (3)</button>
+          <button class="filter-btn" data-pub-filter="review">Under Review &amp; In Prep (4)</button>
+        </div>
+
+        <div class="pub-group" data-pub-cat="peer">
         <h3>Peer-Reviewed Articles</h3>
         <ul class="pub-list">
 
@@ -343,7 +396,9 @@
           </li>
 
         </ul>
+        </div>
 
+        <div class="pub-group" data-pub-cat="software">
         <h3>Research Software &amp; Open Science</h3>
         <ul class="pub-list">
 
@@ -381,7 +436,9 @@
           </li>
 
         </ul>
+        </div>
 
+        <div class="pub-group" data-pub-cat="review">
         <h3>Under Review</h3>
         <ul class="pub-list">
 
@@ -428,9 +485,13 @@
           </li>
 
         </ul>
+        </div>
       </div>
     </section>
+    </div>
 
+    <!-- TAB 4: CONFERENCES -->
+    <div class="tab-panel" data-panel="conferences">
     <!-- CONFERENCE PRESENTATIONS -->
     <section id="conferences">
       <div class="section-header">
@@ -522,7 +583,10 @@
         </ul>
       </div>
     </section>
+    </div>
 
+    <!-- TAB 5: AWARDS & TRAINING -->
+    <div class="tab-panel" data-panel="workshops">
     <!-- AWARDS, WORKSHOPS & TRAINING -->
     <section id="workshops">
       <div class="section-header">
@@ -591,6 +655,7 @@
         </ul>
       </div>
     </section>
+    </div>
 
   </main>
 </div><!-- /.layout -->
@@ -604,6 +669,85 @@
     <a href="gallery.html">Research &amp; Gallery</a>
   </p>
 </footer>
+
+<script>
+(function () {
+  // Dark / Light mode toggle
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+  btn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    btn.innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+  });
+
+  // Publication category filter
+  const filterBtns = document.querySelectorAll('[data-pub-filter]');
+  const groups = document.querySelectorAll('.pub-group');
+  filterBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      filterBtns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const f = b.getAttribute('data-pub-filter');
+      groups.forEach(g => {
+        g.style.display = (f === 'all' || g.getAttribute('data-pub-cat') === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Main section tabs
+  const tabBtns = document.querySelectorAll('.main-tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  const hashToTab = {
+    '#about': 'about',
+    '#education': 'background',
+    '#experience': 'background',
+    '#publications': 'publications',
+    '#conferences': 'conferences',
+    '#workshops': 'workshops'
+  };
+
+  function activateTab(tabId) {
+    tabBtns.forEach(b => {
+      const on = b.getAttribute('data-tab') === tabId;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-panel') === tabId);
+    });
+  }
+
+  tabBtns.forEach(b => {
+    b.addEventListener('click', () => activateTab(b.getAttribute('data-tab')));
+  });
+
+  document.querySelectorAll('[data-jump-tab]').forEach(el => {
+    el.addEventListener('click', () => activateTab(el.getAttribute('data-jump-tab')));
+  });
+
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const h = a.getAttribute('href');
+      if (hashToTab[h]) {
+        e.preventDefault();
+        activateTab(hashToTab[h]);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  if (hashToTab[location.hash]) {
+    activateTab(hashToTab[location.hash]);
+  }
+})();
+</script>
 
 </body>
 </html>

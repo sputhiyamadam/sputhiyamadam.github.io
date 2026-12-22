@@ -134,6 +134,9 @@
       <li><a href="index.html#workshops">Awards &amp; Training</a></li>
       <li><a class="current" href="gallery.html" aria-current="page">Research &amp; Gallery</a></li>
     </ul>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <i class="fa-solid fa-moon"></i>
+    </button>
   </div>
 </nav>
 
@@ -162,7 +165,15 @@
     <a href="index.html#publications">Publications</a> and <a href="index.html#conferences">Conference Presentations</a>.
   </p>
 
-  <article class="highlight">
+  <div class="filter-bar" role="group" aria-label="Filter research highlights by topic">
+    <button class="filter-btn active" data-topic-filter="all">All Projects</button>
+    <button class="filter-btn" data-topic-filter="mjo">Soil Moisture &amp; ET</button>
+    <button class="filter-btn" data-topic-filter="topo">Topography (MGWR)</button>
+    <button class="filter-btn" data-topic-filter="wrf">Insolation &amp; WRF</button>
+    <button class="filter-btn" data-topic-filter="ocean">Oceanography &amp; Collab</button>
+  </div>
+
+  <article class="highlight" data-topic="mjo">
     <div class="highlight-head">
       <h3>Soil moisture and the MJO over the Maritime Continent</h3>
       <span class="pub-badge badge-review">Minor revision submitted</span>
@@ -187,7 +198,7 @@
     </dl>
   </article>
 
-  <article class="highlight">
+  <article class="highlight" data-topic="topo">
     <div class="highlight-head">
       <h3>Topography and precipitation variability across the Maritime Continent</h3>
       <span class="pub-badge badge-prep">In development</span>
@@ -210,7 +221,7 @@
     </dl>
   </article>
 
-  <article class="highlight">
+  <article class="highlight" data-topic="mjo">
     <div class="highlight-head">
       <h3>Terrestrial evaporation and MJO propagation</h3>
       <span class="pub-badge badge-prep">In development</span>
@@ -234,7 +245,7 @@
     </dl>
   </article>
 
-  <article class="highlight">
+  <article class="highlight" data-topic="wrf">
     <div class="highlight-head">
       <h3>Insolation and the diurnal cycle of tropical convection</h3>
       <span class="pub-badge badge-prep">Ongoing</span>
@@ -257,7 +268,7 @@
     </dl>
   </article>
 
-  <article class="highlight">
+  <article class="highlight" data-topic="wrf">
     <div class="highlight-head">
       <h3>Land–sea breezes &amp; idealized WRF simulations</h3>
       <span class="pub-badge badge-prep">Ongoing</span>
@@ -279,7 +290,7 @@
     </dl>
   </article>
 
-  <article class="highlight">
+  <article class="highlight" data-topic="ocean">
     <div class="highlight-head">
       <h3>Intraseasonal oscillations of the Andaman Sea thermocline</h3>
       <span class="pub-badge badge-accepted">Published</span>
@@ -304,7 +315,7 @@
     </dl>
   </article>
 
-  <article class="highlight">
+  <article class="highlight" data-topic="ocean">
     <div class="highlight-head">
       <h3>Collaborative &amp; multi-institution studies</h3>
       <span class="pub-badge badge-accepted">Published &amp; Ongoing</span>
@@ -514,6 +525,34 @@ const SLIDE_MS = 6000;
     if (e.key === 'Escape') closeLb();
     if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
     if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+  });
+
+  // Dark / Light mode toggle
+  const root = document.documentElement;
+  const tbtn = document.getElementById('theme-toggle');
+  if (localStorage.getItem('theme') === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    tbtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+  tbtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    tbtn.innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+  });
+
+  // Research topic filter
+  const fBtns = document.querySelectorAll('[data-topic-filter]');
+  const cards = document.querySelectorAll('article.highlight');
+  fBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      fBtns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const f = b.getAttribute('data-topic-filter');
+      cards.forEach(c => {
+        c.style.display = (f === 'all' || c.getAttribute('data-topic') === f) ? '' : 'none';
+      });
+    });
   });
 })();
 </script>
