@@ -3,78 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallery – Sreedevi Puthiyamadam Vasu</title>
-  <meta name="description" content="Figures, field moments and model output from research on the Madden-Julian Oscillation, soil moisture and precipitation over the Maritime Continent." />
+  <title>Research &amp; Gallery – Sreedevi Puthiyamadam Vasu</title>
+  <meta name="description" content="Research highlights, figures, and model output on the Madden-Julian Oscillation, soil moisture, topography, solar insolation, and precipitation over the Maritime Continent." />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* Gallery-only styles. Colors and fonts come from style.css tokens. */
-    .g-head { background: linear-gradient(135deg, var(--navy) 0%, var(--teal-dk) 70%, var(--teal) 100%);
-      color: var(--white); text-align: center; padding: 44px 20px 70px; }
-    .g-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: .4px; margin-bottom: 6px; }
-    .g-head p { font-size: 1rem; opacity: .92; max-width: 640px; margin: 0 auto; }
+    .g-head {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .08) 0%, transparent 45%),
+        linear-gradient(135deg, var(--navy-dk) 0%, var(--navy) 50%, var(--teal-dk) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 48px 20px 76px;
+    }
+    .g-head h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: .4px; margin-bottom: 8px; }
+    .g-head p { font-size: 1rem; opacity: .92; max-width: 680px; margin: 0 auto; }
 
-    .g-wrap { max-width: 1080px; margin: -44px auto 0; padding: 0 20px 24px; position: relative; z-index: 2; }
+    .g-wrap { max-width: 1080px; margin: -48px auto 0; padding: 0 20px 24px; position: relative; z-index: 2; }
 
-    /* ---- Stage: the animated slideshow ---- */
-    .stage { position: relative; aspect-ratio: 16 / 9; background: var(--navy); border-radius: var(--radius);
-      overflow: hidden; box-shadow: var(--shadow); }
-    .stage .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.3s ease; }
-    .stage .slide.on { opacity: 1; }
-    .stage .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 10s ease-out; }
-    .stage .slide.contain img { object-fit: contain; background: #fff; }
-    .stage .slide.on:not(.contain) img { transform: scale(1.09); }   /* slow zoom on photos only */
-    .stage figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 22px 18px; color: var(--white);
-      font-size: .95rem; line-height: 1.5; background: linear-gradient(transparent, rgba(23, 50, 77, .9)); }
-    .stage .slide.contain figcaption { background: rgba(23, 50, 77, .88); padding: 12px 22px; }
-    .ctl { position: absolute; z-index: 3; border: 0; cursor: pointer; color: var(--white); background: rgba(23, 50, 77, .6); transition: background .2s; }
-    .ctl:hover { background: rgba(23, 50, 77, .9); }
-    .ctl.nav { top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; font-size: 1rem; }
+    /* ---- Stage: animated slideshow ---- */
+    .stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--navy);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, .15);
+    }
+    .stage .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+    .stage .slide.on { opacity: 1; pointer-events: auto; }
+    .stage .slide img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding-bottom: 52px; cursor: zoom-in; }
+    .stage figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 13px 22px;
+      color: var(--white);
+      font-size: .9rem;
+      line-height: 1.45;
+      background: rgba(16, 36, 56, .92);
+    }
+    .ctl { position: absolute; z-index: 3; border: 0; cursor: pointer; color: var(--white); background: rgba(23, 50, 77, .72); transition: background .2s; }
+    .ctl:hover { background: rgba(23, 50, 77, .95); }
+    .ctl.nav { top: 46%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; font-size: 1rem; }
     .ctl.prev { left: 12px; } .ctl.next { right: 12px; }
-    .ctl.pause { top: 12px; right: 12px; border-radius: 14px; padding: 4px 12px; font: 600 .75rem var(--font-sans); }
-    .count { position: absolute; z-index: 3; top: 12px; left: 12px; background: rgba(23, 50, 77, .6); color: var(--white);
-      border-radius: 14px; padding: 4px 12px; font-size: .75rem; font-weight: 600; }
+    .ctl.pause { top: 12px; right: 12px; border-radius: 14px; padding: 5px 13px; font: 600 .75rem var(--font-sans); }
+    .count {
+      position: absolute; z-index: 3; top: 12px; left: 12px;
+      background: rgba(23, 50, 77, .72); color: var(--white);
+      border-radius: 14px; padding: 5px 13px; font-size: .75rem; font-weight: 600;
+    }
     .progress { position: absolute; z-index: 3; left: 0; bottom: 0; height: 3px; width: 0; background: var(--teal); }
     .progress.run { animation: fill var(--dur, 6s) linear forwards; }
     @keyframes fill { to { width: 100%; } }
 
+    /* ---- Section Headings ---- */
+    .g-section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin: 42px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #CFE5E5;
+    }
+    .g-section-title i { color: var(--teal); }
+
     /* ---- Thumbnail wall ---- */
-    .g-sub { font-size: .85rem; font-weight: 700; color: var(--teal-dk); text-transform: uppercase; letter-spacing: .8px;
-      margin: 34px 0 12px; padding-bottom: 4px; border-bottom: 1px dashed var(--border); }
-    .wall { column-count: 3; column-gap: 14px; }
-    .wall button { display: block; width: 100%; margin: 0 0 14px; padding: 0; border: 1px solid var(--border); background: var(--white);
-      border-radius: 8px; overflow: hidden; cursor: zoom-in; break-inside: avoid; box-shadow: var(--shadow); position: relative; }
-    .wall img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
-    .wall button:hover img { transform: scale(1.04); }
-    .wall button:hover { border-color: var(--teal); }
-    .wall .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; text-align: left; font: 600 .78rem var(--font-sans);
-      color: var(--white); background: linear-gradient(transparent, rgba(23, 50, 77, .85)); opacity: 0; transition: opacity .25s; }
+    .wall { column-count: 3; column-gap: 16px; }
+    .wall button {
+      display: block; width: 100%; margin: 0 0 16px; padding: 0;
+      border: 1px solid var(--border); background: var(--white);
+      border-radius: 10px; overflow: hidden; cursor: zoom-in;
+      break-inside: avoid; box-shadow: var(--shadow); position: relative;
+      transition: transform .2s, border-color .2s;
+    }
+    .wall button:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .wall img { display: block; width: 100%; height: auto; }
+    .wall .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 24px 12px 10px; text-align: left;
+      font: 600 .78rem var(--font-sans); color: var(--white);
+      background: linear-gradient(transparent, rgba(16, 36, 56, .92));
+      opacity: 0; transition: opacity .25s;
+    }
     .wall button:hover .cap, .wall button:focus-visible .cap { opacity: 1; }
-    .empty { background: var(--white); border: 1px dashed #9BB1C2; border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
 
     /* ---- Lightbox ---- */
-    .lb { position: fixed; inset: 0; z-index: 999; display: none; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(10, 25, 40, .93); padding: 24px 64px; }
+    .lb {
+      position: fixed; inset: 0; z-index: 999; display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(10, 25, 40, .94); padding: 24px 64px;
+    }
     .lb.open { display: flex; }
-    .lb img { max-width: 100%; max-height: 78vh; border-radius: 6px; background: #fff; }
-    .lb p { color: rgba(255, 255, 255, .92); margin-top: 14px; max-width: 760px; text-align: center; font-size: .92rem; }
+    .lb img { max-width: 100%; max-height: 78vh; border-radius: 6px; background: #fff; padding: 4px; }
+    .lb p { color: rgba(255, 255, 255, .94); margin-top: 14px; max-width: 800px; text-align: center; font-size: .92rem; line-height: 1.5; }
     .lb .ctl { background: rgba(255, 255, 255, .16); }
     .lb .ctl:hover { background: rgba(255, 255, 255, .3); }
     .lb .prev { left: 12px; } .lb .next { right: 12px; }
     .lb .close { top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; }
 
-    nav ul li a.current { background: rgba(255, 255, 255, .16); }
-
     @media (max-width: 860px) { .wall { column-count: 2; } }
     @media (max-width: 560px) {
-      .wall { column-count: 1; } .stage { aspect-ratio: 4 / 3; }
-      .stage figcaption { font-size: .82rem; padding: 40px 14px 12px; }
-      .lb { padding: 24px 12px; } .lb .nav { top: auto; bottom: 14px; transform: none; }
+      .wall { column-count: 1; }
+      .stage { aspect-ratio: 4 / 3; }
+      .stage figcaption { font-size: .8rem; padding: 10px 14px; }
+      .lb { padding: 24px 12px; }
+      .lb .nav { top: auto; bottom: 14px; transform: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .stage .slide, .stage .slide img, .wall img { transition: none; }
-      .stage .slide.on:not(.contain) img { transform: none; }
+      .stage .slide, .wall button { transition: none; }
       .progress.run { animation: none; }
     }
   </style>
@@ -83,27 +124,28 @@
 
 <nav aria-label="Site navigation">
   <div class="nav-inner">
-    <a class="nav-brand" href="index.html" style="text-decoration:none">S. P. Vasu</a>
+    <a class="nav-brand" href="index.html">S. P. Vasu</a>
     <ul>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#education">Education</a></li>
       <li><a href="index.html#experience">Experience</a></li>
       <li><a href="index.html#publications">Publications</a></li>
       <li><a href="index.html#conferences">Conferences</a></li>
-      <li><a href="index.html#workshops">Workshops</a></li>
-      <li><a href="index.html#research-highlights">Research Highlights</a></li>
-      <li><a class="current" href="gallery.html" aria-current="page">Gallery</a></li>
+      <li><a href="index.html#workshops">Awards &amp; Training</a></li>
+      <li><a class="current" href="gallery.html" aria-current="page">Research &amp; Gallery</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="g-head">
-  <h1>Research in Pictures</h1>
-  <p>Model output, satellite analyses and moments from workshops and fieldwork on the Maritime Continent and the MJO.</p>
+  <h1>Research Highlights &amp; Figure Gallery</h1>
+  <p>What I study, how I study it, and visual results from satellite observations, MGWR diagnostics, idealized WRF simulations, and Andaman Sea oceanography.</p>
 </header>
 
 <main class="g-wrap">
-  <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Featured images" hidden>
+
+  <!-- ===================== FEATURED SLIDESHOW ===================== -->
+  <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Featured research figures" hidden>
     <span class="count" id="count" aria-live="polite"></span>
     <button class="ctl pause" id="pause" aria-label="Pause slideshow">Pause</button>
     <button class="ctl nav prev" id="prev" aria-label="Previous image">&#10094;</button>
@@ -111,11 +153,182 @@
     <div class="progress" id="bar"></div>
   </div>
 
-  <div id="empty" class="empty" hidden>
-    No images loaded yet. Add files to the <code>images</code> folder and list them in the <code>GALLERY</code> array at the bottom of this page.
-  </div>
+  <!-- ===================== RESEARCH HIGHLIGHTS ===================== -->
+  <h2 class="g-section-title" id="research-highlights">
+    <i class="fa-solid fa-lightbulb"></i> Research Highlights
+  </h2>
+  <p class="highlights-intro">
+    Click any figure below to inspect it in full resolution. Full citations and DOIs are listed under
+    <a href="index.html#publications">Publications</a> and <a href="index.html#conferences">Conference Presentations</a>.
+  </p>
 
-  <h2 class="g-sub" id="wall-title" hidden>All images</h2>
+  <article class="highlight">
+    <div class="highlight-head">
+      <h3>Soil moisture and the MJO over the Maritime Continent</h3>
+      <span class="pub-badge badge-review">Minor revision submitted</span>
+    </div>
+    <div class="highlight-tags">
+      <span class="tag">SMAP</span><span class="tag">IMERG</span><span class="tag">GLEAM</span>
+      <span class="tag">ERA5-Land</span><span class="tag">RMM index</span>
+    </div>
+    <figure class="highlight-fig">
+      <img src="images/sm_omi_precip_seasonal.jpg" alt="Precipitation and soil moisture anomalies across OMI phases in Boreal Winter and Boreal Summer" data-zoom />
+      <figcaption>Maritime Continent precipitation (blue) and SMAP soil moisture (orange) anomalies across OMI MJO phases during (a) Boreal Winter (Nov–Apr) and (b) Boreal Summer (May–Oct), showing soil moisture lagging peak MJO rainfall.</figcaption>
+    </figure>
+    <dl class="highlight-details">
+      <dt>Question</dt>
+      <dd>How does soil moisture vary over the Maritime Continent from diurnal to intraseasonal time scales, and how does that variability relate to MJO rainfall?</dd>
+      <dt>Approach</dt>
+      <dd>Satellite soil moisture (SMAP) and precipitation (IMERG), combined with ERA5-Land and GLEAM products. Diagnostics include statistical, spectral, EOF, regression, lagged-correlation, and MJO-phase composites.</dd>
+      <dt>What I found</dt>
+      <dd>Soil moisture has strong intraseasonal variability linked to the MJO, with rainfall relationships that change by phase and environment. On diurnal scales, soil moisture peaks in early morning and declines through midday ahead of the afternoon rainfall peak, indicating antecedent soil moisture can shape convection timing and intensity.</dd>
+      <dt>Status</dt>
+      <dd>Minor revision submitted to <em>Journal of Geophysical Research: Atmospheres</em> (2026). Code archived on Zenodo (<a href="https://doi.org/10.5281/zenodo.25035999" target="_blank" rel="noopener">doi:10.5281/zenodo.25035999</a>). Presented at the 105th AMS Annual Meeting, NCAR S2S Predictability Workshop, and RUBISCO Soil Moisture Working Group.</dd>
+    </dl>
+  </article>
+
+  <article class="highlight">
+    <div class="highlight-head">
+      <h3>Topography and precipitation variability across the Maritime Continent</h3>
+      <span class="pub-badge badge-prep">In development</span>
+    </div>
+    <div class="highlight-tags">
+      <span class="tag">IMERG</span><span class="tag">ETOPO1</span><span class="tag">ERA5-Land</span>
+      <span class="tag">Spectral analysis</span><span class="tag">MGWR</span>
+    </div>
+    <figure class="highlight-fig">
+      <img src="images/Sample3_FullMC_Seasonal_All4Seasons_12Panels_Stippled.png" alt="Seasonal MGWR local beta coefficients across the Maritime Continent with statistical significance stippling" data-zoom />
+      <figcaption>Multiscale Geographically Weighted Regression (MGWR) seasonal local relationships between precipitation and topographic predictors across the Maritime Continent, with stippling indicating statistically significant regions.</figcaption>
+    </figure>
+    <dl class="highlight-details">
+      <dt>Question</dt>
+      <dd>How do elevation, slope, distance from coast, and wind exposure shape precipitation variability across time scales, and how does that connect to the MJO barrier effect?</dd>
+      <dt>Approach</dt>
+      <dd>Fourier spectral analysis of IMERG precipitation combined with multiscale geographically weighted regression (MGWR), allowing precipitation–terrain relationships to vary spatially.</dd>
+      <dt>Status</dt>
+      <dd>Manuscript in development (<em>Vasu et al., 2026</em>).</dd>
+    </dl>
+  </article>
+
+  <article class="highlight">
+    <div class="highlight-head">
+      <h3>Terrestrial evaporation and MJO propagation</h3>
+      <span class="pub-badge badge-prep">In development</span>
+    </div>
+    <div class="highlight-tags">
+      <span class="tag">GLEAM</span><span class="tag">IMERG</span><span class="tag">MJO RMM indices</span><span class="tag">Regression diagnostics</span>
+    </div>
+    <figure class="highlight-fig">
+      <img src="images/proposal_img1.png" alt="Global IMERG precipitation climatology and soil moisture climatology highlighting the Maritime Continent" data-zoom />
+      <figcaption>Annually averaged (a) IMERG V07 precipitation (2000–2023) and (b) satellite soil moisture climatology, highlighting the Maritime Continent domain (~10% of global precipitation).</figcaption>
+    </figure>
+    <dl class="highlight-details">
+      <dt>Question</dt>
+      <dd>What roles do land evaporation (transpiration, canopy interception, bare-soil evaporation) and soil moisture play as the MJO propagates across the Maritime Continent?</dd>
+      <dt>Approach</dt>
+      <dd>Evaporation variability from GLEAM v4a is quantified and related to MJO convection by phase using E/P ratios, regression, and process-oriented diagnostics alongside soil moisture analyses.</dd>
+      <dt>What I found</dt>
+      <dd>Nearly 40% of Maritime Continent land precipitation is supported by terrestrial evaporation (dominated by transpiration and interception). The E/P ratio varies systematically across the MJO life cycle, peaking ahead of active convection and rising again in Phases 6–8.</dd>
+      <dt>Status</dt>
+      <dd>Manuscript in development. Presented at the 37th Conference on Hurricanes and Tropical Meteorology (AMS, 2026).</dd>
+    </dl>
+  </article>
+
+  <article class="highlight">
+    <div class="highlight-head">
+      <h3>Insolation and the diurnal cycle of tropical convection</h3>
+      <span class="pub-badge badge-prep">Ongoing</span>
+    </div>
+    <div class="highlight-tags">
+      <span class="tag">WRF single-column model</span><span class="tag">Idealized modeling</span>
+      <span class="tag">Land-surface processes</span>
+    </div>
+    <figure class="highlight-fig">
+      <img src="images/insolation_img1.png" alt="Longitude-averaged insolation, precipitation, and monthly sunshine hours by latitude over Maritime Continent land" data-zoom />
+      <figcaption>Seasonal evolution of (a) longitude-averaged top-of-atmosphere insolation, (b) IMERG precipitation over land, and (c) monthly average sunshine hours across 10°S–10°N.</figcaption>
+    </figure>
+    <dl class="highlight-details">
+      <dt>Question</dt>
+      <dd>How do daylight duration and insolation amplitude control the diurnal cycle of tropical convection, and how do land-surface energy and moisture constraints alter the response?</dd>
+      <dt>Approach</dt>
+      <dd>Observational diagnostics paired with idealized 1D land–atmosphere column and WRF single-column (WRF-SCM) experiments varying insolation while holding other factors fixed.</dd>
+      <dt>Status</dt>
+      <dd>Ongoing.</dd>
+    </dl>
+  </article>
+
+  <article class="highlight">
+    <div class="highlight-head">
+      <h3>Land–sea breezes &amp; idealized WRF simulations</h3>
+      <span class="pub-badge badge-prep">Ongoing</span>
+    </div>
+    <div class="highlight-tags">
+      <span class="tag">Idealized WRF</span><span class="tag">2D + single-column</span><span class="tag">FAIR workflows</span>
+    </div>
+    <figure class="highlight-fig">
+      <img src="images/wrf_scm_img1.png" alt="Time-height cross section of vertical velocity and wind vectors from idealized WRF single-column simulation" data-zoom />
+      <figcaption>Time–height cross section of vertical velocity (w) and wind vectors (u, v) from an idealized WRF single-column model (WRF-SCM) diurnal cycle simulation.</figcaption>
+    </figure>
+    <dl class="highlight-details">
+      <dt>Question</dt>
+      <dd>How does land–sea-breeze circulation interact with convection over small tropical islands, and which idealized configurations are most useful?</dd>
+      <dt>Approach</dt>
+      <dd>Idealized high-resolution WRF simulations comparing single-column and two-dimensional setups as process-oriented tools, with reproducible and shareable FAIR workflows.</dd>
+      <dt>Outputs</dt>
+      <dd>Presented at the 2025 AGU Fall Meeting (NSF-funded). Co-author on a land–sea-breeze detection review (<em>Surveys in Geophysics</em>, <strong>accepted / in press</strong>) and an AMS 2025 deep-learning detection study.</dd>
+    </dl>
+  </article>
+
+  <article class="highlight">
+    <div class="highlight-head">
+      <h3>Intraseasonal oscillations of the Andaman Sea thermocline</h3>
+      <span class="pub-badge badge-accepted">Published</span>
+    </div>
+    <div class="highlight-tags">
+      <span class="tag">Moored buoy</span><span class="tag">MOM4p1</span><span class="tag">Satellite altimetry</span>
+      <span class="tag">Wavelet analysis</span>
+    </div>
+    <figure class="highlight-fig">
+      <img src="images/wt_BD12.png" alt="Wavelet analysis and global wavelet spectrum of 100m depth temperature at OMNI BD12 buoy in the Andaman Sea" data-zoom />
+      <figcaption>Wavelet power spectrum, global wavelet spectrum, and 40–110 day scale-averaged variance of 100 m depth seawater temperature from the OMNI BD12 moored buoy (10.5°N, 94°E).</figcaption>
+    </figure>
+    <dl class="highlight-details">
+      <dt>Question</dt>
+      <dd>What drives intraseasonal variability in Andaman Sea thermal structure?</dd>
+      <dt>Approach</dt>
+      <dd>Hourly buoy temperature profiles (10.5°N, 94°E), MOM4p1 model simulations, and satellite altimetry using QA/QC, spectral, wavelet, cross-wavelet, and coastal waveguide analyses.</dd>
+      <dt>What I found</dt>
+      <dd>Subsurface temperature shows strong 40–110-day oscillations decoupled from the mixed layer (90–120-day dominant period), with seasonal and interannual modulation linked to coastal Kelvin wave propagation.</dd>
+      <dt>Paper</dt>
+      <dd><strong>Vasu &amp; Vinayachandran (2023)</strong>, <em>Deep-Sea Research Part II</em>, 212. <a href="https://doi.org/10.1016/j.dsr2.2023.105337" target="_blank" rel="noopener">doi.org/10.1016/j.dsr2.2023.105337</a></dd>
+    </dl>
+  </article>
+
+  <article class="highlight">
+    <div class="highlight-head">
+      <h3>Collaborative &amp; multi-institution studies</h3>
+      <span class="pub-badge badge-accepted">Published &amp; Ongoing</span>
+    </div>
+    <figure class="highlight-fig">
+      <img src="images/etopo_bathy_BoB_waveguide.png" alt="ETOPO1 bathymetry of the Bay of Bengal and Andaman Sea showing OMNI BD12 buoy and coastal waveguide" data-zoom />
+      <figcaption>Bathymetry of the Bay of Bengal and Andaman Sea highlighting the OMNI BD12 buoy location and the coastal Kelvin waveguide along the eastern rim.</figcaption>
+    </figure>
+    <dl class="highlight-details">
+      <dt>Compound hazards</dt>
+      <dd>Contributing author on a multi-institution study of soil moisture in compound hazards (Li et al., 2026, <em>Nature Geoscience</em>).</dd>
+      <dt>Soil moisture in models</dt>
+      <dd>Contributing author on a benchmark of Earth System Model soil moisture and ecohydrologic relationships (Massoud et al., 2026, <em>Geoscientific Model Development</em>).</dd>
+      <dt>Ocean mass &amp; polar motion</dt>
+      <dd>Co-author on work linking MJO winds to an intraseasonal Indian–Pacific ocean-mass see-saw affecting Earth's polar motion (Afroosa et al., 2021, <em>Communications Earth &amp; Environment</em>).</dd>
+      <dt>Community review</dt>
+      <dd>Contributing author on a review of tropical soil moisture–convection interactions (proposal accepted by <em>Reviews of Geophysics</em>; manuscript in development).</dd>
+    </dl>
+  </article>
+
+  <!-- ===================== ALL FIGURES WALL ===================== -->
+  <h2 class="g-section-title" id="wall-title" hidden>
+    <i class="fa-solid fa-grid-2"></i> All Figures
+  </h2>
   <div class="wall" id="wall"></div>
 </main>
 
@@ -134,18 +347,77 @@
 </footer>
 
 <script>
-/* ============================================================
-   EDIT THIS LIST. One entry per image in the images/ folder.
-   src     path to the file
-   alt     what the image shows (for screen readers)
-   caption one or two sentences shown on the image
-   fit     optional: "contain" for plots and figures so nothing is cropped
-   Entries whose file is missing are skipped automatically.
-   ============================================================ */
 const GALLERY = [
-  { src: 'images/crosswavelet.png', alt: 'Describe image 1', caption: 'MJO-phase composite of rainfall over the Maritime Continent.', fit: 'contain' },
-  { src: 'images/etopo_bathy_BoB_waveguide.png', alt: 'Describe image 2', caption: 'Soil moisture anomalies from SMAP.', fit: 'contain' },
-  { src: 'images/wt_BD12.png', alt: 'Describe image 3', caption: 'Idealized WRF sea-breeze simulation.' }
+  {
+    src: 'images/sm_omi_precip_seasonal.jpg',
+    alt: 'Precipitation and soil moisture anomalies across OMI phases in Boreal Winter and Boreal Summer',
+    caption: 'Maritime Continent precipitation and SMAP soil moisture anomalies across OMI MJO phases during Boreal Winter (Nov–Apr) and Boreal Summer (May–Oct).'
+  },
+  {
+    src: 'images/sm_omi_phase_diagram.jpg',
+    alt: 'OMI Phase Diagram showing lagged regression between OMI PCs and soil moisture PC-2',
+    caption: 'OMI Phase Diagram of lagged regression coefficients between OMI PC1/PC2 and Maritime Continent soil moisture PC-2 (lag −30 to +30 days).'
+  },
+  {
+    src: 'images/sm_mjo_vs_nonmjo.jpg',
+    alt: '20-100 day soil moisture anomaly comparing MJO, Non-MJO, and MJO minus Non-MJO periods',
+    caption: 'Intraseasonal (20–100 day) SMAP soil moisture anomalies during MJO, Non-MJO, and MJO minus Non-MJO periods for May–Oct and Nov–Apr.'
+  },
+  {
+    src: 'images/Sample3_FullMC_Seasonal_All4Seasons_12Panels_Stippled.png',
+    alt: 'Seasonal MGWR local beta coefficients across the Maritime Continent with significance stippling',
+    caption: 'Seasonal MGWR local coefficients linking precipitation and topographic predictors across the Maritime Continent (stippled where statistically significant).'
+  },
+  {
+    src: 'images/proposal_img2.png',
+    alt: 'Intraseasonal 20-100 day SMAP soil moisture variance over the Maritime Continent',
+    caption: 'Intraseasonal (20–100 day) SMAP soil moisture variance over the Maritime Continent for May–October and November–April (2015–2022).'
+  },
+  {
+    src: 'images/insolation_img1.png',
+    alt: 'Seasonal insolation, precipitation, and sunshine hours by latitude over Maritime Continent land',
+    caption: 'Longitude-averaged TOA insolation, IMERG land precipitation, and monthly average sunshine hours across 10°S–10°N.'
+  },
+  {
+    src: 'images/insolation_img2.png',
+    alt: 'Seasonal diurnal cycle of land precipitation across 10S to 10N',
+    caption: 'Seasonal diurnal cycle of IMERG precipitation over Maritime Continent land (10°S–10°N) in DJF, MAM, JJA, and SON.'
+  },
+  {
+    src: 'images/wrf_scm_img1.png',
+    alt: 'Time-height cross section of vertical velocity and wind vectors from WRF-SCM',
+    caption: 'Idealized WRF single-column model (WRF-SCM) time–height cross section of vertical velocity and wind vectors.'
+  },
+  {
+    src: 'images/wrf_scm_img2.png',
+    alt: 'Diurnal cycle of surface variables in idealized WRF-SCM simulation',
+    caption: 'WRF-SCM diurnal cycle of surface temperature, mixing ratio, wind speed, sensible/latent heat fluxes, and PBL height.'
+  },
+  {
+    src: 'images/wrf_scm_img3.png',
+    alt: 'Vertical profiles evolution of potential temperature and moisture mixing ratio in WRF-SCM',
+    caption: 'Hourly evolution of vertical potential temperature and moisture mixing ratio profiles in the WRF-SCM boundary layer.'
+  },
+  {
+    src: 'images/proposal_img1.png',
+    alt: 'Global IMERG precipitation and soil moisture climatology highlighting the Maritime Continent',
+    caption: 'Global IMERG V07 precipitation (2000–2023) and satellite soil moisture climatology highlighting the Maritime Continent.'
+  },
+  {
+    src: 'images/wt_BD12.png',
+    alt: 'Wavelet analysis of 100m depth temperature at OMNI BD12 buoy in the Andaman Sea',
+    caption: 'Wavelet power spectrum and 40–110 day scale-averaged variance of 100 m depth seawater temperature at OMNI BD12 (Andaman Sea).'
+  },
+  {
+    src: 'images/etopo_bathy_BoB_waveguide.png',
+    alt: 'Bay of Bengal and Andaman Sea ETOPO1 bathymetry and coastal waveguide',
+    caption: 'Bay of Bengal and Andaman Sea ETOPO1 bathymetry showing the OMNI BD12 mooring and eastern coastal Kelvin waveguide.'
+  },
+  {
+    src: 'images/crosswavelet.png',
+    alt: 'Wavelet transforms of OMNI BD12 seawater temperature across depths from 10m to 500m',
+    caption: 'Wavelet transforms of OMNI BD12 seawater temperature across depths (10 m to 500 m) in the Andaman Sea (Vasu & Vinayachandran, 2023).'
+  }
 ];
 const SLIDE_MS = 6000;
 
@@ -155,29 +427,51 @@ const SLIDE_MS = 6000;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let items = [], slides = [], cur = 0, timer = null, paused = reduce, lbIdx = 0;
 
-  const probe = it => new Promise(res => { const im = new Image(); im.onload = () => res(it); im.onerror = () => res(null); im.src = it.src; });
+  const probe = it => new Promise(res => {
+    const im = new Image();
+    im.onload = () => res(it);
+    im.onerror = () => res(null);
+    im.src = it.src;
+  });
 
   Promise.all(GALLERY.map(probe)).then(r => {
     items = r.filter(Boolean);
-    if (!items.length) { $('empty').hidden = false; return; }
-    stage.hidden = false; $('wall-title').hidden = false;
+    if (!items.length) return;
+    stage.hidden = false;
+    $('wall-title').hidden = false;
+
     items.forEach((it, n) => {
       const fig = document.createElement('figure');
-      fig.className = 'slide' + (it.fit === 'contain' ? ' contain' : '');
+      fig.className = 'slide';
       fig.innerHTML = '<img alt="" /><figcaption></figcaption>';
-      const im = fig.querySelector('img'); im.src = it.src; im.alt = it.alt;
+      const im = fig.querySelector('img');
+      im.src = it.src;
+      im.alt = it.alt;
+      im.onclick = () => openLb(n);
       fig.querySelector('figcaption').textContent = it.caption;
-      stage.insertBefore(fig, $('count')); slides.push(fig);
+      stage.insertBefore(fig, $('count'));
+      slides.push(fig);
 
       const b = document.createElement('button');
       b.setAttribute('aria-label', 'Open image ' + (n + 1) + ': ' + it.alt);
       b.innerHTML = '<img loading="lazy" alt="" /><span class="cap"></span>';
-      const t = b.querySelector('img'); t.src = it.src;
+      b.querySelector('img').src = it.src;
       b.querySelector('.cap').textContent = it.caption;
       b.onclick = () => openLb(n);
       wall.append(b);
     });
-    go(0); schedule();
+
+    // Wire up Research Highlight figures to open in the same lightbox
+    document.querySelectorAll('img[data-zoom]').forEach(img => {
+      img.addEventListener('click', () => {
+        const src = img.getAttribute('src');
+        const idx = items.findIndex(it => it.src === src);
+        if (idx >= 0) openLb(idx);
+      });
+    });
+
+    go(0);
+    schedule();
   });
 
   function go(n) {
@@ -186,9 +480,12 @@ const SLIDE_MS = 6000;
     $('count').textContent = (cur + 1) + ' / ' + items.length;
   }
   function schedule() {
-    clearTimeout(timer); bar.classList.remove('run'); void bar.offsetWidth;
+    clearTimeout(timer);
+    bar.classList.remove('run');
+    void bar.offsetWidth;
     if (paused || items.length < 2) return;
-    bar.style.setProperty('--dur', SLIDE_MS + 'ms'); bar.classList.add('run');
+    bar.style.setProperty('--dur', SLIDE_MS + 'ms');
+    bar.classList.add('run');
     timer = setTimeout(() => { go(cur + 1); schedule(); }, SLIDE_MS);
   }
   $('prev').onclick = () => { go(cur - 1); schedule(); };
@@ -202,7 +499,8 @@ const SLIDE_MS = 6000;
   const lb = $('lb');
   function showLb(n) {
     lbIdx = (n + items.length) % items.length;
-    $('lb-img').src = items[lbIdx].src; $('lb-img').alt = items[lbIdx].alt;
+    $('lb-img').src = items[lbIdx].src;
+    $('lb-img').alt = items[lbIdx].alt;
     $('lb-cap').textContent = items[lbIdx].caption;
   }
   function openLb(n) { showLb(n); lb.classList.add('open'); $('lb-close').focus(); clearTimeout(timer); }
